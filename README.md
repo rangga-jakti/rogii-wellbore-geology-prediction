@@ -1,6 +1,8 @@
 # 🛢️ ROGII — Wellbore Geology Prediction
 **Kaggle Featured Competition | Regression | Metric: RMSE**
 
+The competition closed in August 2026; this repo is my final pipeline and analysis.
+
 ![Kaggle](https://img.shields.io/badge/Kaggle-Featured_Competition-20BEFF?logo=kaggle)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python)
 ![LightGBM](https://img.shields.io/badge/LightGBM-Gradient_Boosting-orange)
@@ -125,6 +127,8 @@ Top features driving predictions:
 ```
 rogii-wellbore-geology-prediction/
 ├── README.md
+├── requirements.txt
+├── analysis.ipynb        # EDA and result visualizations
 ├── .gitignore
 ├── src/
 │   ├── rogii_pipeline_v3.py     # Baseline pipeline (300 wells, 24 features)
@@ -143,7 +147,7 @@ rogii-wellbore-geology-prediction/
 ### Local (v4 — Full Pipeline)
 ```bash
 # Install dependencies
-pip install lightgbm scikit-learn scipy pandas numpy
+pip install -r requirements.txt
 
 # Run improved pipeline
 python src/rogii_pipeline_v4.py
@@ -184,3 +188,7 @@ python src/rogii_pipeline_v4.py
 
 Built as part of competitive ML practice and portfolio development.  
 Competition: [ROGII - Wellbore Geology Prediction](https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction)
+
+## License
+
+[MIT](LICENSE)
