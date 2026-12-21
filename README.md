@@ -1,7 +1,9 @@
-# 🛢️ ROGII — Wellbore Geology Prediction
+# 🛢️ ROGII - Wellbore Geology Prediction
 **Kaggle Featured Competition | Regression | Metric: RMSE**
 
 The competition closed in August 2026; this repo is my final pipeline and analysis.
+
+**Final result:** best private RMSE 14.771 (public 16.376) across 10 submissions. The best public score was 15.906, but it scored worse privately (15.914), a reminder that the small public split did not track the private wells.
 
 ![Kaggle](https://img.shields.io/badge/Kaggle-Featured_Competition-20BEFF?logo=kaggle)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python)
@@ -13,7 +15,7 @@ The competition closed in August 2026; this repo is my final pipeline and analys
 
 Drilling a horizontal well is like navigating underground without a map. The drill path runs through invisible rock layers, and even small deviations from the target zone can waste millions of dollars.
 
-This competition challenges participants to predict **TVT (True Vertical Thickness)** — the thickness of subsurface geological layers — from horizontal wellbore drilling data. Accurate TVT predictions help automate geosteering, reduce resource waste, and improve drilling safety.
+This competition challenges participants to predict **TVT (True Vertical Thickness)** - the thickness of subsurface geological layers - from horizontal wellbore drilling data. Accurate TVT predictions help automate geosteering, reduce resource waste, and improve drilling safety.
 
 > **Real-world impact:** ~10,000 horizontal wells drilled worldwide every year. Automating geological interpretation saves both money and environmental footprint.
 
@@ -32,30 +34,30 @@ This competition challenges participants to predict **TVT (True Vertical Thickne
 
 ### File Structure per Well
 Each well has two files:
-- `{well_id}__horizontal_well.csv` — actual drilling log data
-- `{well_id}__typewell.csv` — reference formation data
+- `{well_id}__horizontal_well.csv` - actual drilling log data
+- `{well_id}__typewell.csv` - reference formation data
 
 ### Key Features
 | Feature | Description |
 |---|---|
 | `MD` | Measured Depth (actual drilled depth along wellbore) |
 | `X, Y, Z` | 3D coordinates of wellbore position |
-| `GR` | Gamma Ray log — key lithology indicator |
+| `GR` | Gamma Ray log - key lithology indicator |
 | `TVT_input` | Partially known TVT (anchor points from geosteering) |
 
 ---
 
 ## 💡 Key Insights
 
-1. **TVT_input = perfect anchor** — where `TVT_input` is known, it equals `TVT` exactly (diff = 0). Strategy: use it directly, only predict where it's null.
+1. **TVT_input = perfect anchor** - where `TVT_input` is known, it equals `TVT` exactly (diff = 0). Strategy: use it directly, only predict where it's null.
 
-2. **~71% of rows need prediction** — `TVT_input` is null for most of the horizontal section, which is exactly what we predict.
+2. **~71% of rows need prediction** - `TVT_input` is null for most of the horizontal section, which is exactly what we predict.
 
-3. **Typewell = geological reference map** — the typewell file maps TVT ranges to formation names, enabling GR-based correlation between wells.
+3. **Typewell = geological reference map** - the typewell file maps TVT ranges to formation names, enabling GR-based correlation between wells.
 
-4. **Sequential pattern** — TVT changes smoothly with MD (measured depth), making interpolation-based features extremely powerful.
+4. **Sequential pattern** - TVT changes smoothly with MD (measured depth), making interpolation-based features extremely powerful.
 
-5. **Test wells don't have formation log columns** — features must be compatible across train and test (only MD, X, Y, Z, GR, TVT_input available in test).
+5. **Test wells don't have formation log columns** - features must be compatible across train and test (only MD, X, Y, Z, GR, TVT_input available in test).
 
 ---
 
@@ -95,9 +97,9 @@ Submission (14,151 rows, 100% matched)
 
 | Version | Wells | Samples | Features | CV RMSE |
 |---|---|---|---|---|
-| v3 — LightGBM Baseline | 300 (sampled) | ~15K | 24 | 3.224 |
-| v3 — LightGBM Full (Kaggle) | 773 | ~3.7M | 24 | 0.393 |
-| **v4 — LightGBM Full + Better Features** | **773** | **3.78M** | **46** | **0.325** |
+| v3 - LightGBM Baseline | 300 (sampled) | ~15K | 24 | 3.224 |
+| v3 - LightGBM Full (Kaggle) | 773 | ~3.7M | 24 | 0.393 |
+| **v4 - LightGBM Full + Better Features** | **773** | **3.78M** | **46** | **0.325** |
 
 > **v3 → v4 improvement: -17% RMSE** via better feature engineering and full data utilization.
 
@@ -144,7 +146,7 @@ rogii-wellbore-geology-prediction/
 
 ## 🚀 How to Run
 
-### Local (v4 — Full Pipeline)
+### Local (v4 - Full Pipeline)
 ```bash
 # Install dependencies
 pip install -r requirements.txt
@@ -163,28 +165,28 @@ python src/rogii_pipeline_v4.py
 
 ## 🔮 Future Improvements
 
-- [ ] **XGBoost + CatBoost ensemble** — blend multiple models for diversity
-- [ ] **Optuna hyperparameter tuning** — systematic optimization
-- [ ] **Per-well model** — train separate model per well cluster
-- [ ] **Sequence models (LSTM/GRU)** — TVT is sequential per depth
-- [ ] **Typewell GR matching** — find most similar typewell per well
-- [ ] **Pseudo-labeling** — use test predictions as training signal
+- [ ] **XGBoost + CatBoost ensemble** - blend multiple models for diversity
+- [ ] **Optuna hyperparameter tuning** - systematic optimization
+- [ ] **Per-well model** - train separate model per well cluster
+- [ ] **Sequence models (LSTM/GRU)** - TVT is sequential per depth
+- [ ] **Typewell GR matching** - find most similar typewell per well
+- [ ] **Pseudo-labeling** - use test predictions as training signal
 
 ---
 
 ## 🛠️ Tech Stack
 
 - **Python 3.10+**
-- **LightGBM** — gradient boosting model
-- **pandas / numpy** — data processing
-- **scikit-learn** — cross-validation (KFold)
-- **scipy** — cubic spline interpolation, typewell GR correlation
+- **LightGBM** - gradient boosting model
+- **pandas / numpy** - data processing
+- **scikit-learn** - cross-validation (KFold)
+- **scipy** - cubic spline interpolation, typewell GR correlation
 
 ---
 
 ## 👤 Author
 
-**Rangga** — Python Backend & ML Engineer
+**Rangga** - Python Backend & ML Engineer
 
 Built as part of competitive ML practice and portfolio development.  
 Competition: [ROGII - Wellbore Geology Prediction](https://www.kaggle.com/competitions/rogii-wellbore-geology-prediction)
